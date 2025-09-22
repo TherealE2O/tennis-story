@@ -1,0 +1,165 @@
+[gd_scene load_steps=12 format=3 uid="uid://bs15srd67c1r7"]
+
+[ext_resource type="PackedScene" uid="uid://bvqxk8y7n8wqr" path="res://Court.tscn" id="1_lashf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.2, 0.6, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_grass")
+size = Vector3(200, 1, 200)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_concrete"]
+albedo_color = Color(0.6, 0.6, 0.65, 1)
+metallic = 0.1
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_stand_base"]
+material = SubResource("StandardMaterial3D_concrete")
+size = Vector3(60, 8, 15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seats"]
+albedo_color = Color(0.2, 0.4, 0.8, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_seats"]
+material = SubResource("StandardMaterial3D_seats")
+size = Vector3(58, 6, 12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roof"]
+albedo_color = Color(0.3, 0.3, 0.3, 1)
+metallic = 0.3
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_roof"]
+material = SubResource("StandardMaterial3D_roof")
+size = Vector3(65, 2, 20)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_light_pole"]
+material = SubResource("StandardMaterial3D_concrete")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 25.0
+
+[node name="Stadium" type="Node3D"]
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Environment/Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Environment/Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="Stands" type="Node3D" parent="."]
+
+[node name="NorthStand" type="Node3D" parent="Stands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -25)
+
+[node name="StandBase" type="MeshInstance3D" parent="Stands/NorthStand"]
+mesh = SubResource("BoxMesh_stand_base")
+
+[node name="Seats" type="MeshInstance3D" parent="Stands/NorthStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 1.5)
+mesh = SubResource("BoxMesh_seats")
+
+[node name="Roof" type="MeshInstance3D" parent="Stands/NorthStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+mesh = SubResource("BoxMesh_roof")
+
+[node name="SouthStand" type="Node3D" parent="Stands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 25)
+visible = false
+
+[node name="StandBase" type="MeshInstance3D" parent="Stands/SouthStand"]
+mesh = SubResource("BoxMesh_stand_base")
+
+[node name="Seats" type="MeshInstance3D" parent="Stands/SouthStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -1.5)
+mesh = SubResource("BoxMesh_seats")
+
+[node name="Roof" type="MeshInstance3D" parent="Stands/SouthStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+mesh = SubResource("BoxMesh_roof")
+
+[node name="EastStand" type="Node3D" parent="Stands"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 35, 4, 0)
+
+[node name="StandBase" type="MeshInstance3D" parent="Stands/EastStand"]
+mesh = SubResource("BoxMesh_stand_base")
+
+[node name="Seats" type="MeshInstance3D" parent="Stands/EastStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 1.5)
+mesh = SubResource("BoxMesh_seats")
+
+[node name="Roof" type="MeshInstance3D" parent="Stands/EastStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+mesh = SubResource("BoxMesh_roof")
+
+[node name="WestStand" type="Node3D" parent="Stands"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -35, 4, 0)
+
+[node name="StandBase" type="MeshInstance3D" parent="Stands/WestStand"]
+mesh = SubResource("BoxMesh_stand_base")
+
+[node name="Seats" type="MeshInstance3D" parent="Stands/WestStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 1.5)
+mesh = SubResource("BoxMesh_seats")
+
+[node name="Roof" type="MeshInstance3D" parent="Stands/WestStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+mesh = SubResource("BoxMesh_roof")
+
+[node name="StadiumLights" type="Node3D" parent="."]
+
+[node name="LightPole1" type="MeshInstance3D" parent="StadiumLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 12.5, -30)
+mesh = SubResource("CylinderMesh_light_pole")
+
+[node name="StadiumLight1" type="SpotLight3D" parent="StadiumLights/LightPole1"]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 12.5, 0)
+light_energy = 0.8
+spot_range = 50.0
+
+[node name="LightPole2" type="MeshInstance3D" parent="StadiumLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 12.5, -30)
+mesh = SubResource("CylinderMesh_light_pole")
+
+[node name="StadiumLight2" type="SpotLight3D" parent="StadiumLights/LightPole2"]
+transform = Transform3D(-0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, 0.5, -0.5, 0, 12.5, 0)
+light_energy = 0.8
+spot_range = 50.0
+
+[node name="LightPole3" type="MeshInstance3D" parent="StadiumLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 12.5, 30)
+mesh = SubResource("CylinderMesh_light_pole")
+
+[node name="StadiumLight3" type="SpotLight3D" parent="StadiumLights/LightPole3"]
+transform = Transform3D(0.707107, -0.5, -0.5, 0, 0.707107, -0.707107, 0.707107, 0.5, 0.5, 0, 12.5, 0)
+light_energy = 0.8
+spot_range = 50.0
+
+[node name="LightPole4" type="MeshInstance3D" parent="StadiumLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 12.5, 30)
+mesh = SubResource("CylinderMesh_light_pole")
+
+[node name="StadiumLight4" type="SpotLight3D" parent="StadiumLights/LightPole4"]
+transform = Transform3D(-0.707107, -0.5, -0.5, 0, 0.707107, -0.707107, 0.707107, -0.5, 0.5, 0, 12.5, 0)
+light_energy = 0.8
+spot_range = 50.0
+
+[node name="Audio" type="Node3D" parent="."]
+
+[node name="CrowdAudio" type="AudioStreamPlayer3D" parent="Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+volume_db = -10.0
+autoplay = true
+
+[node name="Court" parent="." instance=ExtResource("1_lashf")]

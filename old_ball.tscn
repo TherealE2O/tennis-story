@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://db1kfsrdinwkv"]
+
+[ext_resource type="Script" uid="uid://klfmmvi8rl56" path="res://Ball.gd" id="1_0t5ul"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7dm0k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(0.941176, 0.235294, 0.623529, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lquwl"]
+material = SubResource("StandardMaterial3D_1bvp3")
+
+[node name="RigidBody3D" type="RigidBody3D" node_paths=PackedStringArray("target_node")]
+mass = 0.05
+script = ExtResource("1_0t5ul")
+target_node = NodePath("")
+launch_button_path = NodePath("../lunch_button")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_lquwl")

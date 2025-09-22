@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdgrpe41lyv5k"]
+
+[ext_resource type="Script" uid="uid://bw3svp7qpxkum" path="res://rigid_body_3d.gd" id="1_pky8x"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_pky8x")

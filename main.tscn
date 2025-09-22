@@ -1,0 +1,122 @@
+[gd_scene load_steps=21 format=3 uid="uid://gwwaxwcbm11i"]
+
+[ext_resource type="Script" uid="uid://dbyy4g6u0f55o" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://bao7w5pepf2rx" path="res://ballc.gd" id="2_7mycd"]
+[ext_resource type="Script" uid="uid://ck6nwk0b6bje0" path="res://CameraController.gd" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://bd4rs5axqpjy5" path="res://character_body_3d.gd" id="4_7mycd"]
+[ext_resource type="PackedScene" uid="uid://bs15srd67c1r7" path="res://stadium.tscn" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://b040r44f6v7eo" path="res://TargetController.gd" id="6_target"]
+[ext_resource type="Script" uid="uid://bicesii8pnmub" path="res://AIPlayer.gd" id="7_aiplayer"]
+[ext_resource type="PackedScene" path="res://ScoreUI.tscn" id="8_score_ui"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_h2yge"]
+sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
+
+[sub_resource type="Environment" id="Environment_1bvp3"]
+background_mode = 2
+sky = SubResource("Sky_h2yge")
+tonemap_mode = 2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7dm0k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(0.941176, 0.235294, 0.623529, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lquwl"]
+material = SubResource("StandardMaterial3D_1bvp3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(1.00593e-05, 0.726085, 0.0433476, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h2yge"]
+material = SubResource("StandardMaterial3D_0xm2m")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5vw27"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1bvp3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ai"]
+albedo_color = Color(0.8, 0.2, 0.2, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ai"]
+material = SubResource("StandardMaterial3D_ai")
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_0xm2m")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1bvp3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="ball" type="CharacterBody3D" parent="." node_paths=PackedStringArray("target_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 11.649)
+script = ExtResource("2_7mycd")
+target_node = NodePath("../target")
+launch_button_path = NodePath("../lunch_button")
+current_launch_type = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ball"]
+shape = SubResource("SphereShape3D_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ball"]
+mesh = SubResource("SphereMesh_lquwl")
+
+[node name="target" type="Node3D" parent="."]
+script = ExtResource("6_target")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="target"]
+mesh = SubResource("BoxMesh_h2yge")
+
+[node name="lunch_button" type="Button" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_top = -31.0
+offset_right = 28.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "lunch "
+
+[node name="Node3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.21356, 3, -0.407906)
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target_player")]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 7, 21.536)
+script = ExtResource("3_lquwl")
+target_player = NodePath("../CharacterBody3D")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.792, 2, 6.787)
+script = ExtResource("4_7mycd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+shape = SubResource("CapsuleShape3D_5vw27")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D"]
+mesh = SubResource("CapsuleMesh_1bvp3")
+
+[node name="Stadium" parent="." instance=ExtResource("5_lquwl")]
+
+[node name="AIPlayer" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.792, 2, -6.787)
+script = ExtResource("7_aiplayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AIPlayer"]
+shape = SubResource("CapsuleShape3D_5vw27")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AIPlayer"]
+mesh = SubResource("CapsuleMesh_ai")
+
+[node name="ScoreUI" parent="." instance=ExtResource("8_score_ui")]
+grow_horizontal = 2
+grow_vertical = 2

@@ -1,0 +1,132 @@
+[gd_scene load_steps=15 format=3 uid="uid://bvqxk8y7n8wqr"]
+
+[ext_resource type="Script" uid="uid://s5xx0l0bx57r" path="res://CourtManager.gd" id="1_0x8y9"]
+[ext_resource type="Script" uid="uid://dtwxo5mdnd13t" path="res://CourtDebugger.gd" id="2_noqil"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_court"]
+albedo_color = Color(0.7, 0.4, 0.25, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_court"]
+material = SubResource("StandardMaterial3D_court")
+size = Vector3(22, 0.1, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_court"]
+size = Vector3(22, 0.1, 24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lines"]
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_baseline"]
+material = SubResource("StandardMaterial3D_lines")
+size = Vector3(21.94, 0.03, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sideline"]
+material = SubResource("StandardMaterial3D_lines")
+size = Vector3(0.05, 0.03, 23.77)
+
+[sub_resource type="BoxMesh" id="BoxMesh_serviceline"]
+material = SubResource("StandardMaterial3D_lines")
+size = Vector3(16.46, 0.03, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_centerline"]
+material = SubResource("StandardMaterial3D_lines")
+size = Vector3(0.05, 0.03, 12.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_net"]
+albedo_color = Color(0.2, 0.3, 0.2, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_net"]
+material = SubResource("StandardMaterial3D_net")
+size = Vector3(21.94, 1.83, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_net"]
+size = Vector3(21.94, 1.83, 0.1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_netpost"]
+material = SubResource("StandardMaterial3D_lines")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.1
+
+[node name="Court" type="StaticBody3D"]
+script = ExtResource("1_0x8y9")
+
+[node name="CourtMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_court")
+
+[node name="CourtCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_court")
+
+[node name="CourtLines" type="Node3D" parent="."]
+
+[node name="Baselines" type="Node3D" parent="CourtLines"]
+
+[node name="BaselineNear" type="MeshInstance3D" parent="CourtLines/Baselines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.051, -11.885)
+mesh = SubResource("BoxMesh_baseline")
+
+[node name="BaselineFar" type="MeshInstance3D" parent="CourtLines/Baselines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.051, 11.885)
+mesh = SubResource("BoxMesh_baseline")
+
+[node name="DoublesSidelines" type="Node3D" parent="CourtLines"]
+
+[node name="DoublesLeftSideline" type="MeshInstance3D" parent="CourtLines/DoublesSidelines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.97, 0.051, 0)
+mesh = SubResource("BoxMesh_sideline")
+
+[node name="DoublesRightSideline" type="MeshInstance3D" parent="CourtLines/DoublesSidelines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.97, 0.051, 0)
+mesh = SubResource("BoxMesh_sideline")
+
+[node name="SinglesSidelines" type="Node3D" parent="CourtLines"]
+
+[node name="SinglesLeftSideline" type="MeshInstance3D" parent="CourtLines/SinglesSidelines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.23, 0.051, 0)
+mesh = SubResource("BoxMesh_sideline")
+
+[node name="SinglesRightSideline" type="MeshInstance3D" parent="CourtLines/SinglesSidelines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.23, 0.051, 0)
+mesh = SubResource("BoxMesh_sideline")
+
+[node name="ServiceLines" type="Node3D" parent="CourtLines"]
+
+[node name="ServiceLineNear" type="MeshInstance3D" parent="CourtLines/ServiceLines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.051, -6.4)
+mesh = SubResource("BoxMesh_serviceline")
+
+[node name="ServiceLineFar" type="MeshInstance3D" parent="CourtLines/ServiceLines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.051, 6.4)
+mesh = SubResource("BoxMesh_serviceline")
+
+[node name="CenterServiceLine" type="MeshInstance3D" parent="CourtLines/ServiceLines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.051, 0)
+mesh = SubResource("BoxMesh_centerline")
+
+[node name="Net" type="Node3D" parent="."]
+
+[node name="NetMesh" type="MeshInstance3D" parent="Net"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, 0)
+mesh = SubResource("BoxMesh_net")
+
+[node name="NetCollision" type="StaticBody3D" parent="Net"]
+
+[node name="NetCollisionShape" type="CollisionShape3D" parent="Net/NetCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, 0)
+shape = SubResource("BoxShape3D_net")
+
+[node name="NetPosts" type="Node3D" parent="Net"]
+
+[node name="NetPostLeft" type="MeshInstance3D" parent="Net/NetPosts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0.55, 0)
+mesh = SubResource("CylinderMesh_netpost")
+
+[node name="NetPostRight" type="MeshInstance3D" parent="Net/NetPosts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0.55, 0)
+mesh = SubResource("CylinderMesh_netpost")
+
+[node name="Node3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_noqil")
